@@ -71,7 +71,11 @@ pub async fn run_web_server(state: AppState, mut shutdown: broadcast::Receiver<(
     });
 
     let tls_config = if let (Some(cert), Some(key)) = (tls_cert, tls_key) {
-        if rustls::crypto::ring::default_provider().install_default().is_err() {
+        // Deprecated only for lacking post-quantum key exchange. The alternative, aws-lc-rs, adds a
+        // C library to every build, including the Alpine image.
+        #[expect(deprecated)]
+        let provider = rustls::crypto::ring::default_provider();
+        if provider.install_default().is_err() {
             warn!("rustls: default crypto provider was already installed");
         }
         Some(load_tls(&cert, &key).await?)
