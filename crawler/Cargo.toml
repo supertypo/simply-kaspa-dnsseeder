@@ -26,7 +26,6 @@ async-trait.workspace = true
 log.workspace = true
 thiserror.workspace = true
 hex.workspace = true
-chrono.workspace = true
 serde.workspace = true
 dashmap.workspace = true
 uuid.workspace = true

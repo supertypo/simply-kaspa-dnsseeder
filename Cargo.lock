@@ -1526,16 +1526,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "135b12329e5e3ce057a9f972339ea52bc954fe1e9358ef27f95e89716fbc5424"
 
 [[package]]
-name = "humantime-serde"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "57a3db5ea5923d99402c94e9feb261dc5ee9b4efa158b0315f788cf549cc200c"
-dependencies = [
- "humantime",
- "serde",
-]
-
-[[package]]
 name = "hyper"
 version = "1.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3378,7 +3368,6 @@ name = "simply-kaspa-dnsseeder"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "bincode",
  "clap",
  "env_logger",
  "kaspa-consensus-core",
@@ -3402,7 +3391,6 @@ version = "0.1.0"
 dependencies = [
  "clap",
  "humantime",
- "humantime-serde",
  "semver",
  "serde",
  "thiserror 2.0.18",
@@ -3424,7 +3412,6 @@ name = "simply-kaspa-dnsseeder-crawler"
 version = "0.1.0"
 dependencies = [
  "async-trait",
- "chrono",
  "dashmap",
  "futures",
  "hex",
@@ -3453,7 +3440,6 @@ name = "simply-kaspa-dnsseeder-dns"
 version = "0.1.0"
 dependencies = [
  "async-trait",
- "dashmap",
  "hickory-proto",
  "hickory-resolver",
  "hickory-server",
@@ -3474,7 +3460,6 @@ name = "simply-kaspa-dnsseeder-store"
 version = "0.1.0"
 dependencies = [
  "bincode",
- "chrono",
  "hex",
  "log",
  "parking_lot",
@@ -3497,7 +3482,6 @@ dependencies = [
  "axum-server",
  "bytesize",
  "chrono",
- "dashmap",
  "hex",
  "humantime",
  "log",

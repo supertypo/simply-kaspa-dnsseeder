@@ -15,7 +15,6 @@ redb.workspace = true
 bincode.workspace = true
 serde.workspace = true
 serde_bytes.workspace = true
-chrono.workspace = true
 log.workspace = true
 hex.workspace = true
 semver.workspace = true

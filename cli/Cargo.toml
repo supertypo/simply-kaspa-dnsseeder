@@ -16,7 +16,6 @@ vergen-git2.workspace = true
 [dependencies]
 clap.workspace = true
 humantime.workspace = true
-humantime-serde.workspace = true
 serde.workspace = true
 semver.workspace = true
 thiserror.workspace = true
