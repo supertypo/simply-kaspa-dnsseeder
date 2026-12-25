@@ -90,7 +90,7 @@ rand = "0.10.1"
 socket2 = "0.6.4"
 thiserror = "2.0.18"
 anyhow = "1.0.102"
-sysinfo = "0.39.3"
+sysinfo = "0.40.5"
 bytesize = "2.3.1"
 
 # Build info

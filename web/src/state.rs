@@ -8,6 +8,7 @@
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use log::warn;
 use simply_kaspa_dnsseeder_store::PeerStore;
 use sysinfo::System;
 use tokio::sync::RwLock;
@@ -31,7 +32,8 @@ pub struct RuntimeRefs {
 pub struct ObservabilityCtx {
     pub metrics: Arc<WebMetrics>,
     pub metrics_source: Arc<dyn MetricsSource>,
-    pub system: Arc<RwLock<System>>,
+    /// `None` when `sysinfo` could not initialize; `/metrics` then reports zeros.
+    pub system: Arc<RwLock<Option<System>>>,
     pub started: Instant,
 }
 
@@ -89,6 +91,9 @@ impl AppStateBuilder {
     #[must_use]
     pub fn build(self) -> AppState {
         let limiter = Arc::new(RateLimiter::new(self.config.post_rate_limit, self.config.rate_limit_window));
+        let system = System::new()
+            .inspect_err(|err| warn!("web: process metrics unavailable: {err}"))
+            .ok();
         AppState {
             runtime: RuntimeRefs {
                 store: self.store,
@@ -97,7 +102,7 @@ impl AppStateBuilder {
             obs: ObservabilityCtx {
                 metrics: self.metrics.unwrap_or_else(|| Arc::new(WebMetrics::new())),
                 metrics_source: self.metrics_source.unwrap_or_else(|| Arc::new(NullMetricsSource)),
-                system: Arc::new(RwLock::new(System::new())),
+                system: Arc::new(RwLock::new(system)),
                 started: Instant::now(),
             },
             config: Arc::new(self.config),

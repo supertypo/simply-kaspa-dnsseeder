@@ -2,30 +2,32 @@
 
 use std::path::Path;
 
-use log::debug;
+use log::{debug, warn};
 use sysinfo::{Disks, Pid, ProcessRefreshKind, ProcessesToUpdate, System};
 use tokio::sync::RwLock;
 
 use crate::dto::{DiskInfo, ProcessInfo};
 
-pub(crate) async fn collect_process(system: &RwLock<System>) -> ProcessInfo {
+pub(crate) async fn collect_process(system: &RwLock<Option<System>>) -> ProcessInfo {
     let pid = Pid::from_u32(std::process::id());
-    let mut sys = system.write().await;
-    sys.refresh_processes_specifics(
-        ProcessesToUpdate::Some(&[pid]),
-        false,
-        ProcessRefreshKind::nothing().with_cpu().with_memory(),
-    );
-    sys.refresh_memory();
+    let mut guard = system.write().await;
+    if let Some(sys) = guard.as_mut() {
+        sys.refresh_processes_specifics(
+            ProcessesToUpdate::Some(&[pid]),
+            false,
+            ProcessRefreshKind::nothing().with_cpu().with_memory(),
+        );
+        sys.refresh_memory();
+    }
+    let sys = guard.as_ref();
     let (cpu, mem_used) = sys
-        .process(pid)
+        .and_then(|s| s.process(pid))
         .map_or((0.0_f32, 0_u64), |p| ((p.cpu_usage() * 10.0).round() / 10.0, p.memory()));
     let mem_free = cgroup_free_memory().unwrap_or_else(|| {
-        if sys.available_memory() > 0 {
-            sys.available_memory()
-        } else {
-            sys.free_memory()
-        }
+        sys.map_or(0, |s| match s.available_memory() {
+            0 => s.free_memory(),
+            available => available,
+        })
     });
     ProcessInfo {
         cpu_used_percent: cpu,
@@ -58,7 +60,9 @@ const fn cgroup_free_memory() -> Option<u64> {
 
 pub(crate) fn collect_disk(db_path: &Path) -> DiskInfo {
     let db_size_bytes = std::fs::metadata(db_path).map_or(0, |m| m.len());
-    let disks = Disks::new_with_refreshed_list();
+    let disks = Disks::new_with_refreshed_list()
+        .inspect_err(|err| warn!("web: disk metrics unavailable: {err}"))
+        .ok();
     let canonical = std::fs::canonicalize(db_path).unwrap_or_else(|err| {
         debug!(
             "web: collect_disk: canonicalize({}) failed: {err}; falling back to raw path",
@@ -67,8 +71,8 @@ pub(crate) fn collect_disk(db_path: &Path) -> DiskInfo {
         db_path.to_path_buf()
     });
     let best = disks
-        .list()
         .iter()
+        .flat_map(|disks| disks.iter())
         .filter(|d| canonical.starts_with(d.mount_point()))
         .max_by_key(|d| d.mount_point().as_os_str().len());
     let (free_bytes, total_bytes, mount) = best.map_or((0, 0, String::new()), |d| {
