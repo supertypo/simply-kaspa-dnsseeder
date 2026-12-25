@@ -294,12 +294,8 @@ pub(crate) fn drain_payload_types() -> Vec<KaspadMessagePayloadType> {
         T::PruningPointUtxoSetChunk,
         T::RequestIbdBlocks,
         T::UnexpectedPruningPoint,
-        T::IbdBlockLocator,
-        T::IbdBlockLocatorHighestHash,
         T::RequestNextPruningPointUtxoSetChunk,
         T::DonePruningPointUtxoSetChunks,
-        T::IbdBlockLocatorHighestHashNotFound,
-        T::BlockWithTrustedData,
         T::DoneBlocksWithTrustedData,
         T::RequestPruningPointAndItsAnticone,
         T::BlockHeaders,
@@ -323,6 +319,10 @@ pub(crate) fn drain_payload_types() -> Vec<KaspadMessagePayloadType> {
         T::SmtMetadata,
         T::SmtLaneChunk,
         T::RequestNextPruningPointSmtChunk,
+        T::PruningPointProofChunk,
+        T::PruningPointProofChunksEnd,
+        T::TrustedDataChunk,
+        T::TrustedDataChunksEnd,
     ]
 }
 
