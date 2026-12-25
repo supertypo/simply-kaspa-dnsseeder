@@ -43,7 +43,6 @@ kaspa-p2p-lib = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2
 kaspa-consensus-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.0.1" }
 kaspa-utils = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.0.1" }
 kaspa-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.0.1" }
-kaspa-hashes = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.0.1" }
 kaspa-utils-tower = { git = "https://github.com/kaspanet/rusty-kaspa.git", tag = "v2.0.1" }
 
 # Async runtime + utilities
@@ -51,7 +50,6 @@ tokio = { version = "1.52.3", features = ["full"] }
 tokio-util = "0.7.18"
 futures = "0.3.32"
 async-trait = "0.1.89"
-parking_lot = "0.12.5"
 
 # HTTP server
 axum = { version = "0.8.9", features = ["http1", "json", "tokio"] }
@@ -61,7 +59,6 @@ tower-http = { version = "0.6.11", features = ["cors", "trace", "set-header"] }
 tower = "0.5.3"
 utoipa = { version = "5.5.0", features = ["axum_extras", "preserve_order"] }
 utoipa-swagger-ui = { version = "9.0.2", features = ["axum"] }
-utoipa-axum = "0.2.0"
 
 # DNS server
 hickory-server = { version = "0.26.1", features = ["resolver"] }
@@ -78,7 +75,6 @@ bincode = { version = "2.0.1", features = ["serde"] }
 # Serialization & logging
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.150"
-serde_bytes = "0.11.19"
 env_logger = "0.11.10"
 log = "0.4.32"
 
@@ -102,7 +98,6 @@ vergen-git2 = "10.0.0-beta.8"
 
 # Test-only
 tempfile = "3.27.0"
-tokio-test = "0.4.5"
 # Fake kaspad peer for crawler leak-regression tests (gzip: kaspa-p2p-lib clients send compressed streams).
 tonic = { version = "0.14.6", features = ["gzip"] }
 tokio-stream = "0.1.18"

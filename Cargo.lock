@@ -2573,12 +2573,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "paste"
-version = "1.0.15"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
-
-[[package]]
 name = "percent-encoding"
 version = "2.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3236,16 +3230,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "serde_bytes"
-version = "0.11.19"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a5d440709e79d88e51ac01c4b72fc6cb7314017bb7da9eeff678aa94c10e3ea8"
-dependencies = [
- "serde",
- "serde_core",
-]
-
-[[package]]
 name = "serde_core"
 version = "1.0.228"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3379,7 +3363,6 @@ dependencies = [
  "kaspa-consensus-core",
  "log",
  "semver",
- "serde",
  "serde_json",
  "simply-kaspa-dnsseeder-cli",
  "simply-kaspa-dnsseeder-common",
@@ -3398,8 +3381,6 @@ dependencies = [
  "clap",
  "humantime",
  "semver",
- "serde",
- "thiserror 2.0.18",
  "vergen-git2",
 ]
 
@@ -3420,16 +3401,12 @@ dependencies = [
  "async-trait",
  "dashmap",
  "futures",
- "hex",
  "kaspa-consensus-core",
  "kaspa-core",
  "kaspa-p2p-lib",
  "kaspa-utils",
  "kaspa-utils-tower",
  "log",
- "parking_lot",
- "rand 0.10.1",
- "serde",
  "simply-kaspa-dnsseeder-common",
  "simply-kaspa-dnsseeder-store",
  "tempfile",
@@ -3466,14 +3443,10 @@ name = "simply-kaspa-dnsseeder-store"
 version = "0.1.0"
 dependencies = [
  "bincode",
- "hex",
  "log",
- "parking_lot",
  "redb",
  "semver",
  "serde",
- "serde_bytes",
- "simply-kaspa-dnsseeder-common",
  "tempfile",
  "thiserror 2.0.18",
  "tokio",
@@ -3506,7 +3479,6 @@ dependencies = [
  "tower",
  "tower-http 0.6.11",
  "utoipa",
- "utoipa-axum",
  "utoipa-swagger-ui",
 ]
 
@@ -4161,19 +4133,6 @@ dependencies = [
  "serde",
  "serde_json",
  "utoipa-gen",
-]
-
-[[package]]
-name = "utoipa-axum"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7c25bae5bccc842449ec0c5ddc5cbb6a3a1eaeac4503895dc105a1138f8234a0"
-dependencies = [
- "axum",
- "paste",
- "tower-layer",
- "tower-service",
- "utoipa",
 ]
 
 [[package]]

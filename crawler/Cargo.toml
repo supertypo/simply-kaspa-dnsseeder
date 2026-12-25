@@ -25,12 +25,8 @@ futures.workspace = true
 async-trait.workspace = true
 log.workspace = true
 thiserror.workspace = true
-hex.workspace = true
-serde.workspace = true
 dashmap.workspace = true
 uuid.workspace = true
-parking_lot.workspace = true
-rand.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true
