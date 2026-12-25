@@ -57,8 +57,8 @@ axum-server = { version = "0.8.0", default-features = false, features = ["tls-ru
 rustls = { version = "0.23.40", default-features = false, features = ["ring", "std", "tls12", "logging"] }
 tower-http = { version = "0.6.11", features = ["cors", "trace", "set-header"] }
 tower = "0.5.3"
-utoipa = { version = "5.5.0", features = ["axum_extras", "preserve_order"] }
-utoipa-swagger-ui = { version = "9.0.2", features = ["axum"] }
+utoipa = { version = "6.0.0", features = ["axum_extras", "preserve_order"] }
+utoipa-swagger-ui = { version = "10.0.2", features = ["axum"] }
 
 # DNS server
 hickory-server = { version = "0.26.1", features = ["resolver"] }
