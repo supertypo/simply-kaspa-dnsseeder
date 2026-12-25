@@ -1,7 +1,7 @@
 //! Pluggable hook that lets the binary inject subsystem-specific JSON into
-//! `/metrics`. The web crate cannot depend on the crawler or dns crates
-//! directly without pulling those crates into its dependency graph, so we
-//! accept a trait object instead.
+//! `/metrics`. The web crate does not depend on the dns crate and uses the
+//! crawler crate only for probing and address checks, so subsystem counters
+//! come in through a trait object instead.
 //!
 //! Implementations MUST populate each value via `serde_json::to_value` of a
 //! typed DTO (see [`crate::dto::subsystems`]). The map outer container is

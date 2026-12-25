@@ -12,7 +12,7 @@ Three cooperating loops driven from one binary:
 2. **DNS server** (`dns::SeederHandler`) — answers `A` / `AAAA` / `NS` / `SOA` from a small in-memory `ServingCache` periodically rebuilt from the store; the handler itself never touches redb on the request path.
 3. **HTTP API** (`web`) — `axum` router under a configurable `--api-prefix`: `/health`, `/metrics`, `/peers` (GET/POST), `/peers/{addr_port}` (GET/DELETE). Handlers live in `web/src/http/handlers/{health,metrics,peers}.rs`; routing in `web/src/http/router.rs`; api-key middleware in `web/src/http/middleware.rs`; auth helpers in `web/src/http/auth.rs`; request inspection in `web/src/http/request.rs`; sysinfo collection in `web/src/runtime/system.rs`. Response shapes live exclusively in `web/src/dto/` — handlers must not define DTOs inline, and subsystem JSON contributed via `MetricsSource` must come from typed `dto::subsystems::*` DTOs serialized through `serde_json::to_value`, never the `json!` macro.
 
-A fourth task — `dnsseeder::stats::stats_loop` — emits a single info-level stats block on `--stats-interval` (set to `0s` to disable) and persists cumulative counters to the store so totals survive restarts.
+A fourth task — `dnsseeder::stats::stats_loop` — emits a single info-level stats block on `--stats-interval` (set to `0s` to disable). Counters are in-memory only and reset on restart.
 
 The store (`store::PeerStore`, redb-backed) is the only shared state. There is no in-memory peer list — every selection goes through the store. This matters: nothing the crawler discovers becomes visible to DNS until it's been *successfully probed* (see "Two-tier eligibility" below).
 
@@ -51,7 +51,7 @@ The DNS request path never queries redb. `dns::ServingCache` holds an `Arc<Snaps
 IPv4-mapped IPv6 addresses (`::ffff:1.2.3.4`) are collapsed to plain IPv4 via `common::canonicalize_ip` *before* hitting the store. The store key is `(ip, port)` so without this, the same peer can occupy two rows.
 
 ### Port policy
-`strict_port` (CLI flag, default off) makes both the crawler and the DNS filter reject any address whose port differs from the network's default P2P port. Important on Mainnet to filter out misconfigured nodes; relax for testnets where operators bind alt ports.
+`strict_port` (CLI flag, default off) makes the crawler and `POST /peers` reject any address whose port differs from the effective default P2P port. DNS answers always enforce that port regardless of the flag, since `A` / `AAAA` records can't carry one. Important on Mainnet to filter out misconfigured nodes; relax for testnets where operators bind alt ports.
 
 ### Unknown-network bootstrap
 `dnsseeder::network_gate` is the startup gate. Built-in networks are those with a non-empty `Params::dns_seeders` (currently mainnet + testnet-10). Anything else (devnet, simnet, custom testnet suffixes like `testnet-12`) requires `--seeder IP:port` — hostnames are rejected. `--seeder` is parsed as a literal `SocketAddr` only.
@@ -66,8 +66,8 @@ IPv4-mapped IPv6 addresses (`::ffff:1.2.3.4`) are collapsed to plain IPv4 via `c
 ### Filter knobs surfaced through the DNS query path
 `store::Filter` lets the DNS handler filter on `min_protocol_version`, `min_user_agent` (semver), family (A vs AAAA), default port, and `stale_good_ms`. These come from `DnsConfig`, which is hydrated from CLI flags in `dnsseeder/src/main.rs`. Keep `DnsConfig::new` as the "all-defaults" constructor and use struct-update syntax for CLI overrides — don't multiply constructors.
 
-### `MetricsSource` keeps the web crate independent
-`/api/metrics` needs to surface crawler and dns counters, but the `web` crate must not depend on `crawler` or `dns`. The bridge is `web::MetricsSource { fn extra(&self) -> SubsystemMap; }` (where `SubsystemMap = BTreeMap<String, serde_json::Value>`), implemented in `dnsseeder::metrics_source::SubsystemMetrics` and injected via `AppState::builder(...).metrics_source(...)`. Add new subsystem metrics there, not in the web crate.
+### `MetricsSource` keeps subsystem metrics out of the web crate
+`/api/metrics` needs to surface crawler and dns counters, but the `web` crate must not depend on `dns`, and uses `crawler` only for probing and address checks (`SchedulerProber`, `is_acceptable_address`), not for metrics. The bridge is `web::MetricsSource { fn extra(&self) -> SubsystemMap; }` (where `SubsystemMap = BTreeMap<String, serde_json::Value>`), implemented in `dnsseeder::metrics_source::SubsystemMetrics` and injected via `AppState::builder(...).metrics_source(...)`. Add new subsystem metrics there, not in the web crate.
 
 ### `ThreadRng` is `!Send`
 Any shuffle/sample needs to be in a scoped block (`{ let mut rng = rand::rng(); ... }`) so the RNG drops before any `.await`. Clippy will catch this but the error message is opaque.

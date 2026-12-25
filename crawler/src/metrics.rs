@@ -1,8 +1,7 @@
 //! Atomic counters exposed by the crawler for the periodic stats dump.
 //!
-//! Counters are cumulative since process start (well, since the last persisted
-//! snapshot was loaded). They are bumped from hot paths in [`crate::scheduler`]
-//! and read from the dnsseeder binary's stats loop.
+//! Counters are cumulative since process start. They are bumped from hot paths
+//! in [`crate::scheduler`] and read from the dnsseeder binary's stats loop.
 
 use std::sync::atomic::{AtomicU64, Ordering};
 

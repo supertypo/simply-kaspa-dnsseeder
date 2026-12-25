@@ -13,7 +13,7 @@ const PEERS: TableDefinition<&[u8], &[u8]> = TableDefinition::new("peers_v2");
 /// Index by `last_attempt_ms` (oldest first); rebuilt from PEERS on every `open()`.
 const ATTEMPT_IDX: MultimapTableDefinition<i64, &[u8]> = MultimapTableDefinition::new("peers_by_attempt_v2");
 
-/// Generic key/value table used for small persisted blobs (e.g. metrics snapshots).
+/// Generic key/value table used for small persisted blobs (e.g. the generated API key).
 const KV: TableDefinition<&str, &[u8]> = TableDefinition::new("kv_v1");
 
 /// redb page-cache cap. The default (1 GiB) causes steady RSS growth; the peer
