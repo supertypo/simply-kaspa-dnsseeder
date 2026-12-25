@@ -53,7 +53,7 @@ async-trait = "0.1.89"
 
 # HTTP server
 axum = { version = "0.8.9", features = ["http1", "json", "tokio"] }
-axum-server = { version = "0.8.0", default-features = false, features = ["tls-rustls-no-provider"] }
+axum-server = { version = "0.9.2", default-features = false, features = ["tls-rustls-no-provider"] }
 rustls = { version = "0.23.40", default-features = false, features = ["ring", "std", "tls12", "logging"] }
 tower-http = { version = "0.6.11", features = ["cors", "trace", "set-header"] }
 tower = "0.5.3"
