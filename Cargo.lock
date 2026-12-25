@@ -2957,8 +2957,9 @@ checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
 
 [[package]]
 name = "redb"
-version = "4.3.0"
-source = "git+https://github.com/supertypo/redb.git?branch=bounded-lru-queue#0e34f13aebed2eadf67d6155e6fcb4ecc866dcbb"
+version = "5.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ef6032b210f6fbd634cb44e40f960d25b7b48f93f7e6a7d4b4e30692f5c7717c"
 dependencies = [
  "libc",
 ]

@@ -2,7 +2,10 @@ use crate::error::Error;
 use crate::filter::Filter;
 use crate::record::{NetAddress, PeerRecord};
 use log::{debug, warn};
-use redb::{Builder, Database, MultimapTableDefinition, ReadableDatabase, ReadableTable, ReadableTableMetadata, TableDefinition};
+use redb::{
+    Builder, Database, MultimapTableDefinition, ReadableDatabase, ReadableMultimapTable, ReadableTable, ReadableTableMetadata,
+    TableDefinition,
+};
 use std::net::IpAddr;
 use std::path::Path;
 use std::sync::Arc;

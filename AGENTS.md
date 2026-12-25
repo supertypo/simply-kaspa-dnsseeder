@@ -90,7 +90,7 @@ Every log line starts with the *owning* subsystem (`crawler:`, `dns:`, `web:`, `
 - Comments: only when the *why* is non-obvious. The code is the *what*. No step-by-step narration, no task/PR references, no "added for X" history.
 - One responsibility per file. Split when a module starts mixing concerns (the `web::http::handlers/`, `web::runtime/`, and `dnsseeder::stats/` splits are the templates). Use the modern `name.rs` + `name/` module pattern; no `mod.rs`.
 - Every store write commits durably. A `Durability::None` commit leaves its bookkeeping in redb's memory until a durable commit lands, so a non-durable hot path grows the process for as long as it runs. Batch writes instead of reaching for `set_durability` — that is why gossiped addresses go in through `insert_or_refresh_seen_batch`.
-- `Cargo.toml` patches `redb` to a branch of `supertypo/redb` that bounds the page cache's LRU queue. Stock redb queues a slot per insert rather than per cached page, which grows the process without bound. Drop the `[patch.crates-io]` section once the fix ships upstream.
+- Keep `redb` at 4.4.0 or later. Earlier releases queue a page-cache slot per insert rather than per cached page, which grows the process without bound.
 - Persisted store keys (redb table names, blob keys) are never versioned in their name. On an incompatible on-disk shape, warn and overwrite at read time; don't bump a `_v2` suffix.
 
 ## Keeping this document useful
